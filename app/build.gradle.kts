@@ -155,7 +155,7 @@ dependencies {
     implementation(libs.androidx.material3)
 
     // 液态玻璃引擎（Kyant0/AndroidLiquidGlass）+ 形状库
-    implementation("io.github.kyant0:backdrop:1.0.3")
+    implementation("io.github.kyant0:backdrop:1.0.0")
 
     testImplementation("junit:junit:4.13.2")
     // 设置页目录选择器仪器测试：runner / JUnit 集成；Compose 测试库版本对齐现有 BOM
