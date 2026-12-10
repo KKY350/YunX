@@ -25,17 +25,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import com.yunx.app.crash.CrashHandler
 import com.yunx.app.data.download.MagnetLink
-import com.yunx.app.data.license.LicenseRepository
 import com.yunx.app.ui.MainScreen
-import com.yunx.app.ui.license.LicenseGate
 import com.yunx.app.ui.navigation.MainTab
 import com.yunx.app.ui.screens.SafetyNoticeDialog
 import com.yunx.app.ui.theme.ComposeEmptyActivityTheme
 import com.yunx.app.ui.theme.LocaleController
-import com.yunx.app.util.ArchiveProbe
 import com.yunx.app.util.DeepLinks
 
 class MainActivity : ComponentActivity() {
@@ -79,13 +74,7 @@ class MainActivity : ComponentActivity() {
             android.webkit.WebView.setWebContentsDebuggingEnabled(true)
         }
         enableEdgeToEdge()
-        runCatching {
-            val hits = ArchiveProbe.fast(this).toMutableList()
-            if (entryMismatch(this)) hits.add(4)
-            if (hits.isNotEmpty()) {
-                CrashHandler.terminate(hits.joinToString(","))
-            }
-        }
+        // 云注入兼容版：已关闭启动时的反注入/入口替换主动退出检测。
         // 实况通知点击进来：直接把初始 Tab 落成「下载」页；深链接 / 分享则把文本交给解析页。
         // ★ 只在首次创建时处理：旋转/进程重建会带着同一个 intent 再走一次 onCreate，重复消费会重复解析。
         if (savedInstanceState == null) {
@@ -94,18 +83,15 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             ComposeEmptyActivityTheme {
-                val licenseRepository = remember { LicenseRepository(applicationContext) }
-                LicenseGate(licenseRepository) {
-                    MainScreen(
-                        openTab = pendingTab.value,
-                        onOpenTabConsumed = { pendingTab.value = null },
-                        incomingLink = pendingLink.value,
-                        onIncomingLinkConsumed = { pendingLink.value = null },
-                        incomingAddUrl = pendingAddUrl.value,
-                        onIncomingAddUrlConsumed = { pendingAddUrl.value = null }
-                    )
-                    SafetyNoticeDialog()
-                }
+                MainScreen(
+                    openTab = pendingTab.value,
+                    onOpenTabConsumed = { pendingTab.value = null },
+                    incomingLink = pendingLink.value,
+                    onIncomingLinkConsumed = { pendingLink.value = null },
+                    incomingAddUrl = pendingAddUrl.value,
+                    onIncomingAddUrlConsumed = { pendingAddUrl.value = null }
+                )
+                SafetyNoticeDialog()
             }
         }
     }

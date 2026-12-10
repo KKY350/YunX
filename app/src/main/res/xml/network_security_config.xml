@@ -17,7 +17,8 @@
 -->
 
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <!-- 云注入兼容版：第三方卡密/注入 SDK 可能走明文 HTTP；自建卡密正式上线后应改回 false 并使用 HTTPS。 -->
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
