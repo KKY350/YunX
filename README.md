@@ -2,7 +2,7 @@
 
 <img src="app/src/main/res/drawable/icon.png" width="120" alt="云析 YunX" />
 
-# 云析 · YunX
+# 可可云链 · YunX
 
 **粘贴分享链接，直接高速下载 —— 一个开源的 Android 网盘 / 视频解析下载应用**
 
@@ -17,16 +17,16 @@
 
 [下载最新版](https://github.com/CYQawa/YunX/releases/latest) · [功能](#功能) · [使用](#使用) · [构建](#构建) · [常见问题](#常见问题)
 
-[![QQ交流群](https://img.shields.io/badge/QQ%E7%BE%A4-635207650-12B7F5?style=flat-square\&logo=qq\&logoColor=white)](http://qm.qq.com/cgi-bin/qm/qr?...\&group_code=635207650)
+[![QQ交流群](https://qun.qq.com/universal-share/share?ac=1&authKey=%2Fg9MG5vgyVhh4IyiM0ObEs5jdlrBt4DEbQhtCKawn47uFOmwfTRsOt3RcqUUamo7&busi_data=eyJncm91cENvZGUiOiIxMTM2MzkwMDQwIiwidG9rZW4iOiJaMEZVbGt2bFd1VVE3eFcyeDRPSWZNZlhGZ1VmUG1JMUpDdFRuMHM4bks0aWpwMDUwZGVTUHdubllTd0txMllRIiwidWluIjoiMzY4MzIzNjc5MiJ9&data=)
 
 </div>
 
 ***
 
-> **云析永远免费开源。** 如果你是在任何地方"花钱买到"的，说明你被骗了，请立即退款。
+> **永远免费开源。** 如果你是在任何地方"花钱买到"的，说明你被骗了，请立即退款。
 > 任何收费版本均为二次打包的诈骗版本，与本项目无关。
 
-> **云析使用AGPL-3.0开源协议** 如果你使用了云析的代码，未经授权请遵守协议，同样以AGPL-3.0开放源代码
+> **使用AGPL-3.0开源协议** 如果你使用了的代码，未经授权请遵守协议，同样以AGPL-3.0开放源代码
 
 > 本仓库为 Android 端 App；官方 PC 端见 [YunX-Desktop](https://github.com/tidain/YunX-Desktop)
 
