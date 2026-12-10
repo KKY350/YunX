@@ -153,7 +153,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-implementation("io.github.kyant0:backdrop:1.2.1")
+implementation("io.github.kyant0:backdrop:2.0.2")
 implementation("io.github.kyant0:shapes:1.2.1")
     testImplementation("junit:junit:4.13.2")
     // 设置页目录选择器仪器测试：runner / JUnit 集成；Compose 测试库版本对齐现有 BOM
