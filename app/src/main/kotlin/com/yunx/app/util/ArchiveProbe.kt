@@ -131,7 +131,8 @@ internal object ArchiveProbe {
             TextCipher.pMgcsq,
             TextCipher.pNativeLib,
             TextCipher.pSpoof,
-            TextCipher.pKami,
+            // 官方卡密激活模块已接入，不再把“卡密”明文当作第三方注入特征；
+            // 其余注入包名/so/dex 特征检查保持不变。
             TextCipher.pLarkInjectPath,
             TextCipher.pLarkShadowPath,
             TextCipher.pLarkDevCode,

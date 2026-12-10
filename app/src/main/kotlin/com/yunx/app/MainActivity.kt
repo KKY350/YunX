@@ -25,9 +25,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import com.yunx.app.crash.CrashHandler
 import com.yunx.app.data.download.MagnetLink
+import com.yunx.app.data.license.LicenseRepository
 import com.yunx.app.ui.MainScreen
+import com.yunx.app.ui.license.LicenseGate
 import com.yunx.app.ui.navigation.MainTab
 import com.yunx.app.ui.screens.SafetyNoticeDialog
 import com.yunx.app.ui.theme.ComposeEmptyActivityTheme
@@ -91,15 +94,18 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             ComposeEmptyActivityTheme {
-                MainScreen(
-                    openTab = pendingTab.value,
-                    onOpenTabConsumed = { pendingTab.value = null },
-                    incomingLink = pendingLink.value,
-                    onIncomingLinkConsumed = { pendingLink.value = null },
-                    incomingAddUrl = pendingAddUrl.value,
-                    onIncomingAddUrlConsumed = { pendingAddUrl.value = null }
-                )
-                SafetyNoticeDialog()
+                val licenseRepository = remember { LicenseRepository(applicationContext) }
+                LicenseGate(licenseRepository) {
+                    MainScreen(
+                        openTab = pendingTab.value,
+                        onOpenTabConsumed = { pendingTab.value = null },
+                        incomingLink = pendingLink.value,
+                        onIncomingLinkConsumed = { pendingLink.value = null },
+                        incomingAddUrl = pendingAddUrl.value,
+                        onIncomingAddUrlConsumed = { pendingAddUrl.value = null }
+                    )
+                    SafetyNoticeDialog()
+                }
             }
         }
     }
