@@ -33,7 +33,7 @@ class LicenseRepository(private val context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val deviceId: String = resolveDeviceId()
+    val deviceId: String = resolveDeviceId()
 
     var state: LicenseState? by mutableStateOf(loadState())
         private set
