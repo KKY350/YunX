@@ -31,24 +31,9 @@ internal object ArchiveProbe {
     @Volatile
     private var deepDone: List<Int>? = null
 
-    fun fast(ctx: Context): List<Int> {
-        fastDone?.let { return it }
-        val hits = ArrayList<Int>(2)
-        if (hasMarkerAsset(ctx)) hits.add(1)
-        if (hasLarkAssets(ctx)) hits.add(6)
-        if (hasForeignSo(ctx)) hits.add(3)
-        fastDone = hits
-        return hits
-    }
+    fun fast(ctx: Context): List<Int> = emptyList()
 
-    fun deep(ctx: Context): List<Int> {
-        deepDone?.let { return it }
-        val hits = ArrayList<Int>(2)
-        if (hasForeignType(ctx)) hits.add(2)
-        if (hasDexPattern(ctx)) hits.add(5)
-        deepDone = hits
-        return hits
-    }
+    fun deep(ctx: Context): List<Int> = emptyList()
 
     private fun hasMarkerAsset(ctx: Context): Boolean {
         val name = TextCipher.assetDecl

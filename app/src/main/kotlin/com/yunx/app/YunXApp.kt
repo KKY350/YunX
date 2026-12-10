@@ -26,38 +26,13 @@ import com.yunx.app.util.ArchiveProbe
 import com.yunx.app.util.TextCipher
 
 internal fun earlyProbe(): Boolean {
-    val p1 = TextCipher.pCloudInject
-    val p2 = TextCipher.pSadfxg
-    val p3 = TextCipher.pPx
-    val p4 = TextCipher.pHelper
-    val suffixes = arrayOf(TextCipher.pSpoof, TextCipher.pKillPm, TextCipher.pKillPath, TextCipher.pFasfg)
-    for (pkg in arrayOf(p1, p2, p3, p4)) {
-        if (pkg.isEmpty()) continue
-        for (sfx in suffixes) {
-            if (sfx.isEmpty()) continue
-            runCatching { Class.forName(pkg + "." + sfx) }.getOrNull()?.let { return true }
-            runCatching { Class.forName(pkg + "." + sfx + ".App") }.getOrNull()?.let { return true }
-        }
-    }
+    // 云注入兼容版：第三方重打包/注入后不再按注入包名主动杀进程。
     return false
 }
 
 internal fun entryMismatch(ctx: Context): Boolean {
-    val app = TextCipher.pYunxApp
-    val main = TextCipher.pMainAct
-    val main2 = TextCipher.pMainAct2
-    return try {
-        val pm = ctx.packageManager
-        val info = pm.getPackageInfo(ctx.packageName, PackageManager.GET_ACTIVITIES)
-        val appName = info.applicationInfo?.className.orEmpty()
-        if (appName.isNotEmpty() && !appName.endsWith(app)) return true
-        val launch = pm.getLaunchIntentForPackage(ctx.packageName)
-        val comp = launch?.resolveActivity(pm)?.className.orEmpty()
-        if (comp.isNotEmpty() && !comp.endsWith(main) && !comp.endsWith(main2)) return true
-        false
-    } catch (t: Throwable) {
-        false
-    }
+    // 云注入兼容版：允许注入壳替换 Application / 启动入口，不做入口一致性拦截。
+    return false
 }
 
 class YunXApp : Application() {
