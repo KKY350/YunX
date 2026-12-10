@@ -7,7 +7,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
@@ -27,16 +26,19 @@ class Capsule : CornerBasedShape(
 
     override fun createOutline(
         size: Size,
-        topStart: Dp,
-        topEnd: Dp,
-        bottomEnd: Dp,
-        bottomStart: Dp,
+        topStart: Float,
+        topEnd: Float,
+        bottomEnd: Float,
+        bottomStart: Float,
         layoutDirection: LayoutDirection
     ): Outline {
-        val r = minOf(size.width, size.height) / 2f
-        val radius = CornerRadius(r, r)
+        val radius = minOf(size.width, size.height) / 2f
+        val cornerRadius = CornerRadius(radius, radius)
         return Outline.Rounded(
-            RoundRect(Rect(0f, 0f, size.width, size.height), radius, radius, radius, radius)
+            RoundRect(
+                rect = Rect(0f, 0f, size.width, size.height),
+                cornerRadius = cornerRadius
+            )
         )
     }
 }
