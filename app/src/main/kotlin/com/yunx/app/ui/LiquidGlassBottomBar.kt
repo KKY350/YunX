@@ -12,6 +12,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -40,8 +43,13 @@ fun LiquidGlassBottomBar(
     val tabs = MainTab.values()
     val selectedAccent = Color(0xFF0088FF)
 
+    // 必须保持 lambda 实例稳定：LiquidBottomTabs 内部用它做 remember/LaunchedEffect 的 key。
+    // 若每次重组都传新 lambda，内部选中态会被重建，点击后胶囊动画可能收不到状态变化。
+    val currentTabState = rememberUpdatedState(currentTab)
+    val selectedTabIndex = remember { { currentTabState.value.ordinal } }
+
     LiquidBottomTabs(
-        selectedTabIndex = { currentTab.ordinal },
+        selectedTabIndex = selectedTabIndex,
         onTabSelected = { onTabSelected(tabs[it]) },
         backdrop = backdrop,
         tabsCount = tabs.size,
