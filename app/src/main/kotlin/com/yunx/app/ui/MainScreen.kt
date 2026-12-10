@@ -90,6 +90,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -282,6 +284,8 @@ fun MainScreen(
     onIncomingAddUrlConsumed: () -> Unit = {}
 ) {
     var currentTab by rememberSaveable { mutableStateOf(MainTab.Resolve) }
+    // 液态玻璃采样层：主界面内容写进这里，底栏才能折射到背后的东西
+val glassBackdrop = rememberLayerBackdrop()
 
     // 账号页顶栏「排序」：弹窗和网盘列表都在 DriveScreen，但入口按钮画在全局顶栏，
     // 所以开关状态提升到本层（弹窗内容由 DriveScreen 渲染）。
@@ -1506,16 +1510,18 @@ fun MainScreen(
                         snackbarHost = { SnackbarHost(snackbarHostState) },
                         topBar = { topBarContent() },
                         bottomBar = {
-                            LiquidGlassBottomBar(
-                                currentTab = currentTab,
-                                onTabSelected = { currentTab = it }
-                            )
+    LiquidGlassBottomBar(
+        currentTab = currentTab,
+        onTabSelected = { currentTab = it },
+        backdrop = glassBackdrop
+    )
                         }
                     ) { innerPadding ->
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(innerPadding)
+                                .padding(top = innerPadding.calculateTopPadding())
+                                .layerBackdrop(glassBackdrop)
                         ) {
                             tabContent()
                         }
