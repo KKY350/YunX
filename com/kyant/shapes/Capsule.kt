@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
+/** 正胶囊形状：圆角 = min(宽,高)/2，替代 io.github.kyant0:shapes 库 */
 class Capsule : CornerBasedShape(
     topStart = CornerSize(1000.dp),
     topEnd = CornerSize(1000.dp),
