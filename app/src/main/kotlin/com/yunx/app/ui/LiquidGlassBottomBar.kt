@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.catalog.components.LiquidBottomTab
 import com.kyant.backdrop.catalog.components.LiquidBottomTabs
@@ -79,7 +80,7 @@ fun LiquidGlassBottomBar(
  */
 @Composable
 fun LiquidGlassContentHost(
-    backdrop: Backdrop,
+    backdrop: LayerBackdrop,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
