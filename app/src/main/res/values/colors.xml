@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 冷启动窗口底色：与 Compose 主题 background 保持一致，避免深色模式下先闪纯黑、浅色模式下闪纯白 -->
+    <color name="splash_background_light">#F9F9FF</color>
+    <color name="splash_background_dark">#111318</color>
+</resources>

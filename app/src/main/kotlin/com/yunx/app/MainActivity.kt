@@ -28,7 +28,6 @@ import androidx.compose.runtime.mutableStateOf
 import com.yunx.app.data.download.MagnetLink
 import com.yunx.app.ui.MainScreen
 import com.yunx.app.ui.navigation.MainTab
-import com.yunx.app.ui.screens.SafetyNoticeDialog
 import com.yunx.app.ui.theme.ComposeEmptyActivityTheme
 import com.yunx.app.ui.theme.LocaleController
 import com.yunx.app.util.DeepLinks
@@ -91,7 +90,6 @@ class MainActivity : ComponentActivity() {
                     incomingAddUrl = pendingAddUrl.value,
                     onIncomingAddUrlConsumed = { pendingAddUrl.value = null }
                 )
-                SafetyNoticeDialog()
             }
         }
     }
